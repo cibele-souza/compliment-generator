@@ -1,0 +1,79 @@
+Feature suggestions (prioritized)
+
+Favorites + Local persistence (high impact, small effort)
+
+What: Let users "favorite" a compliment or joke and view a favorites list. Store favorites in localStorage so they persist across visits.
+Why: Increases engagement, easy to implement client-side.
+Complexity: Small (hours).
+Files to touch: index.html (add favorite & view favorites UI), script.js (favorite/unfavorite logic, localStorage helpers), style.css (styles for favorites list/modal).
+Contract: Input: current compliment/joke object or string; Output: saved list in localStorage; Errors: handle storage full / unsupported (fallback in-memory).
+Edge cases: dedupe favorites, limit size (e.g., 50), handle JSON parse errors, mobile UI for long lists.
+Share / Copy / Export (medium impact, small effort)
+
+What: Add buttons to copy text to clipboard and share via Web Share API (or social links).
+Why: Makes it easy to share content on social platforms or copy to clipboard.
+Complexity: Small.
+Files: index.html, script.js.
+Notes: Use navigator.clipboard.writeText and navigator.share fallback; fallback to showing the text in a small dialog for manual copy.
+Edge cases: unsupported Web Share API on desktop — provide copy fallback.
+Search & Categories (medium impact, medium effort)
+
+What: Allow searching through compliments/jokes and add categories/tags (e.g., wholesome, silly, puns).
+Why: Improves discoverability and gives users control.
+Complexity: Medium (needs UI + dataset tags).
+Files: script.js (filtering/search), index.html (search input, category UI), style.css.
+Notes: Add optional tag property for jokes and compliments; implement client-side filtering and debounced search.
+Edge cases: search normalization, empty results, large arrays (virtualize list if huge).
+Accessibility & i18n (high impact, small/medium effort)
+
+What: Improve ARIA attributes, keyboard navigation, focus outlines; prepare for localization (strings in a small dictionary).
+Why: Broader audience, better UX, necessary for production.
+Complexity: Small to medium.
+Files: index.html, script.js, style.css.
+Notes: Add aria-live region for generated text, ensure buttons have aria-labels, ensure color contrast, support language switcher and JSON/objects for translations.
+Edge cases: RTL languages, screen readers — test with NVDA/VoiceOver.
+PWA & Offline support (high impact, medium effort)
+
+What: Make the app a Progressive Web App — add manifest, service worker to cache assets and data so it runs offline.
+Why: Installable, works offline — good for small utilities.
+Complexity: Medium.
+Files: add manifest.json, service-worker.js, update index.html.
+Notes: Cache static assets and the compliments/jokes dataset; handle versioning and cache updates.
+Voice output / SpeechSynthesis (fun, small effort)
+
+What: Add a "Speak" button to read compliments or joke setup/punchline using Web Speech API.
+Why: Accessibility + delightful UX.
+Complexity: Small.
+Files: script.js (SpeechSynthesis logic), index.html (buttons).
+Edge cases: browser support, mute preference, stop/cancel controls.
+Animated card flips / richer micro-interactions (visual polish, small effort)
+
+What: Add CSS 3D flip for switching between setup and punchline or compliment details; subtle sound effects (optional).
+Why: Increases polish and perceived quality.
+Files: style.css, script.js.
+User accounts / sync (higher effort)
+
+What: Backend to save favorites, allow login and sync across devices.
+Why: Increases retention, required for cross-device.
+Complexity: Large (backend + auth).
+Files: new backend service, API integration in script.js.
+Notes: Use Firebase or simple Node API with persistence. Consider privacy — don't collect PII unnecessarily.
+AI-generated dynamic content (experimental, needs API)
+
+What: Optional "Generate custom compliment/joke" powered by a text-generation API (OpenAI or local model).
+Why: Fresh, unlimited content; personalization.
+Complexity: Medium to large (requires API key, rate limits, moderation).
+Files: script.js (client calls), optionally backend for proxying requests to avoid exposing keys.
+Notes: Must handle safety (prompting, filtering), quota and latency; recommend server-side proxy.
+Widget / embeddable snippet & GitHub Pages improvements (low-medium effort)
+
+What: Offer a small embeddable JS snippet to add widget to other sites; polish README and add GitHub Pages deployment.
+Why: Wider reach; easy demo.
+Complexity: Small.
+Edge cases to consider across features
+
+Storage limits/localStorage quota
+Duplicates from different normalizations (normalize before compare)
+Mobile vs desktop API availability (Web Share, SpeechSynthesis)
+Long texts/UI overflow — wrap or allow scrolling
+Performance if arrays grow large — lazy load or paginate
