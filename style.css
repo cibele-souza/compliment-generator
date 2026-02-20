@@ -1,0 +1,108 @@
+/* General Reset */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+body {
+   /* High-quality motivating landscape from Unsplash */
+   background:
+      linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+      url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2070");
+   background-size: cover;
+   background-position: center;
+   background-attachment: fixed;
+
+   font-family: "Nunito", sans-serif;
+   color: #212529;
+   height: 100vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   padding: 20px;
+   overflow: hidden;
+}
+
+/* Portrait Rectangular Card */
+.card {
+   /* Glassmorphism effect */
+   background: rgba(255, 255, 255, 0.85);
+   backdrop-filter: blur(10px);
+   -webkit-backdrop-filter: blur(10px);
+
+   /* Height > Width (Portrait Aspect Ratio) */
+   width: 320px;
+   height: 500px;
+
+   padding: 3rem 2rem;
+   border-radius: 30px;
+   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+   text-align: center;
+
+   /* Layout inside the card */
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   align-items: center;
+
+   /* Floating animation */
+   animation: float 6s ease-in-out infinite;
+}
+
+/* Compliment Area */
+.compliment-display {
+   flex-grow: 1;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+
+#compliment-text {
+   font-size: 1.6rem;
+   line-height: 1.5;
+   font-weight: 700;
+   color: #2c3e50;
+}
+
+/* Button Styling */
+#generate-btn {
+   background-color: #ff6b6b;
+   color: white;
+   border: none;
+   width: 100%; /* Spans the width of the inner card */
+   padding: 1.2rem;
+   font-family: "Lato", sans-serif;
+   font-size: 0.9rem;
+   font-weight: 700;
+   text-transform: uppercase;
+   letter-spacing: 1.5px;
+   border-radius: 15px;
+   cursor: pointer;
+   transition: all 0.3s ease;
+}
+
+#generate-btn:hover {
+   background-color: #ffd166;
+   color: #212529;
+   transform: scale(1.03);
+}
+
+/* Floating Animation */
+@keyframes float {
+   0%,
+   100% {
+      transform: translateY(0);
+   }
+   50% {
+      transform: translateY(-20px);
+   }
+}
+
+/* Responsive adjustment for small screens */
+@media (max-height: 550px) {
+   .card {
+      height: 90vh;
+      padding: 1.5rem;
+   }
+}
